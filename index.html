@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finance Path - Wealth Vibe</title>
+    <style>
+      /* ---------- BASIC RESET ---------- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(120deg, #0a0a23, #1c1c3c);
+        color: #fff;
+        overflow-x: hidden;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      /* ---------- NAVBAR ---------- */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: rgba(10, 10, 35, 0.9);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        z-index: 1000;
+        backdrop-filter: blur(10px);
+        border-bottom: 2px solid gold;
+      }
+
+      nav .logo {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: gold;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 25px;
+      }
+
+      nav ul li a {
+        color: white;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+
+      nav ul li a:hover {
+        color: gold;
+      }
+
+      /* ---------- HOME SECTION ---------- */
+      section#home {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 0 20px;
+        background: radial-gradient(circle at top left, #1c1c3c, #0a0a23);
+      }
+
+      #home h1 {
+        font-size: 3rem;
+        color: gold;
+        margin-bottom: 10px;
+        animation: fadeIn 2s ease;
+      }
+
+      #home h2 {
+        font-size: 1.5rem;
+        color: white;
+        margin-bottom: 20px;
+      }
+
+      #home p {
+        max-width: 700px;
+        font-size: 1.1rem;
+        color: #ddd;
+        margin-bottom: 30px;
+      }
+
+      #home button {
+        padding: 12px 30px;
+        background: gold;
+        border: none;
+        border-radius: 30px;
+        color: #0a0a23;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      #home button:hover {
+        transform: scale(1.1);
+        background: #ffdc73;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ---------- SLIDER ---------- */
+      .slider {
+        position: relative;
+        width: 90%;
+        max-width: 1100px;
+        height: 450px;
+        margin: 60px auto;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
+      }
+
+      .slides {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        transition: transform 1s ease;
+      }
+
+      .slide {
+        min-width: 100%;
+        height: 100%;
+        position: relative;
+      }
+
+      .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .slide-text {
+        position: absolute;
+        bottom: 30px;
+        left: 30px;
+        background: rgba(0, 0, 0, 0.6);
+        padding: 15px 25px;
+        border-radius: 10px;
+        color: gold;
+        font-size: 1.2rem;
+      }
+
+      .slider-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0, 0, 0, 0.5);
+        border: none;
+        color: gold;
+        font-size: 2rem;
+        padding: 10px;
+        cursor: pointer;
+        border-radius: 50%;
+        transition: 0.3s;
+      }
+
+      .slider-btn:hover {
+        background: gold;
+        color: #000;
+      }
+
+      #prev {
+        left: 15px;
+      }
+
+      #next {
+        right: 15px;
+      }
+
+      @media (max-width: 768px) {
+        #home h1 {
+          font-size: 2.2rem;
+        }
+
+        #home h2 {
+          font-size: 1.2rem;
+        }
+
+        .slider {
+          height: 300px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ---------- NAVBAR ---------- -->
+    <nav>
+      <div class="logo">Wealth Wibe</div>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#goals">Goals</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- ---------- HOME SECTION ---------- -->
+    <section id="home">
+      <h1>Welcome to Wealth Wibe</h1>
+      <h2>Your Path to Financial Freedom</h2>
+      <p>
+        Empowering your financial journey through insights, strategies, and
+        smart wealth-building tools. Learn to invest, save, and grow like never
+        before.
+      </p>
+      <button
+        onclick="document.querySelector('#blog').scrollIntoView({behavior:'smooth'});"
+      >
+        Explore Blogs
+      </button>
+    </section>
+
+    <!-- ---------- SLIDER SECTION ---------- -->
+    <div class="slider">
+      <div class="slides">
+        <div class="slide">
+          <img
+            src="https://images.unsplash.com/photo-1565372918674-97df3e42c4f5?auto=format&fit=crop&w=1200&q=80"
+            alt="Investment Growth"
+          />
+          <div class="slide-text">
+            💡 Smart Investing: Make Your Money Work For You
+          </div>
+        </div>
+        <div class="slide">
+          <img
+            src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80"
+            alt="Business Planning"
+          />
+          <div class="slide-text">
+            📈 Business Planning: Strategy Meets Success
+          </div>
+        </div>
+        <div class="slide">
+          <img
+            src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80"
+            alt="Financial Freedom"
+          />
+          <div class="slide-text">
+            💰 Financial Freedom: Take Control of Your Future
+          </div>
+        </div>
+      </div>
+      <button class="slider-btn" id="prev">&#10094;</button>
+      <button class="slider-btn" id="next">&#10095;</button>
+    </div>
+
+    <!-- ---------- ABOUT SECTION ---------- -->
+    <section
+      id="about"
+      style="
+        padding: 100px 40px;
+        background: #0a0a23;
+        color: white;
+        text-align: center;
+      "
+    >
+      <h1 style="color: gold; font-size: 2.5rem; margin-bottom: 10px">
+        About Wealth Wibe
+      </h1>
+      <p
+        style="
+          max-width: 900px;
+          margin: auto;
+          color: #ddd;
+          font-size: 1.1rem;
+          line-height: 1.7;
+        "
+      >
+        Wealth Wibe is your digital partner for mastering personal finance and
+        building sustainable wealth. Our goal is to empower individuals with the
+        knowledge, tools, and motivation to take control of their money.
+      </p>
+
+      <div
+        id="moreContent"
+        style="
+          display: none;
+          max-width: 900px;
+          margin: 30px auto 0;
+          color: #ccc;
+          font-size: 1rem;
+          line-height: 1.7;
+          text-align: left;
+        "
+      >
+        <h3 style="color: gold; margin-bottom: 10px">Our Mission</h3>
+        <p>
+          We believe everyone deserves financial freedom. Whether you're a
+          student learning to budget or an investor growing assets — we’re here
+          to guide you through each milestone with actionable advice and trusted
+          insights.
+        </p>
+
+        <h3 style="color: gold; margin-top: 20px; margin-bottom: 10px">
+          Our Approach
+        </h3>
+        <p>
+          We simplify complex financial concepts into clear, bite-sized lessons.
+          From saving hacks to market strategies, our team of finance
+          enthusiasts and analysts curates practical wisdom for modern
+          wealth-building.
+        </p>
+
+        <h3 style="color: gold; margin-top: 20px; margin-bottom: 10px">
+          Why Wealth Wibe?
+        </h3>
+        <ul style="list-style: disc; margin-left: 30px">
+          <li>Daily finance facts & success stories</li>
+          <li>Real-world money management tips</li>
+          <li>Exclusive blog posts from experts</li>
+          <li>Tools to track goals & improve spending</li>
+        </ul>
+
+        <p style="margin-top: 20px">
+          We are constantly growing our platform — soon you’ll see podcasts,
+          video lessons, and community challenges that make learning finance
+          exciting and interactive!
+        </p>
+      </div>
+
+      <button
+        id="learnBtn"
+        onclick="toggleAbout()"
+        style="
+          margin-top: 30px;
+          padding: 12px 25px;
+          background: gold;
+          color: #0a0a23;
+          font-weight: 700;
+          border: none;
+          border-radius: 10px;
+          cursor: pointer;
+        "
+      >
+        Learn More
+      </button>
+    </section>
+
+    <!-- ---------- BLOG SECTION ---------- -->
+    <section id="blog" style="padding: 100px 40px; background: #11112a">
+      <h1
+        style="
+          color: gold;
+          text-align: center;
+          font-size: 2.5rem;
+          margin-bottom: 40px;
+        "
+      >
+        Our Latest Blogs & Tips
+      </h1>
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          gap: 25px;
+        "
+      >
+        <!-- BLOG CARD TEMPLATE -->
+
+        <div
+          style="
+            background: #1b1b35;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            transition: 0.3s;
+          "
+        >
+          <img
+            src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=600&q=80"
+            style="width: 100%; height: 180px; object-fit: cover"
+          />
+          <div style="padding: 20px">
+            <h3 style="color: gold">Crypto Basics for Beginners</h3>
+            <p style="color: #ddd; font-size: 0.95rem">
+              What is blockchain? How do wallets work? We decode crypto
+              investing safely.
+            </p>
+            <button
+              style="
+                margin-top: 10px;
+                padding: 8px 20px;
+                border: none;
+                border-radius: 20px;
+                background: gold;
+                color: #0a0a23;
+                font-weight: 600;
+                cursor: pointer;
+              "
+            >
+              Read More
+            </button>
+          </div>
+        </div>
+
+        <div
+          style="
+            background: #1b1b35;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            transition: 0.3s;
+          "
+        >
+          <img
+            src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80"
+            style="width: 100%; height: 180px; object-fit: cover"
+          />
+          <div style="padding: 20px">
+            <h3 style="color: gold">Passive Income Streams</h3>
+            <p style="color: #ddd; font-size: 0.95rem">
+              Discover how to earn money while you sleep through smart passive
+              income ideas.
+            </p>
+            <button
+              style="
+                margin-top: 10px;
+                padding: 8px 20px;
+                border: none;
+                border-radius: 20px;
+                background: gold;
+                color: #0a0a23;
+                font-weight: 600;
+                cursor: pointer;
+              "
+            >
+              Read More
+            </button>
+          </div>
+        </div>
+
+        <!-- 10 MORE BLOGS -->
+        <div
+          style="
+            background: #1b1b35;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            transition: 0.3s;
+          "
+        >
+          <img
+            src="https://images.unsplash.com/photo-1508387025005-5b0ac3d0b44d?auto=format&fit=crop&w=600&q=80"
+            style="width: 100%; height: 180px; object-fit: cover"
+          />
+          <div style="padding: 20px">
+            <h3 style="color: gold">Budgeting Like a Pro</h3>
+            <p style="color: #ddd; font-size: 0.95rem">
+              Set smart budgets and track spending effectively with easy-to-use
+              methods.
+            </p>
+            <button
+              style="
+                margin-top: 10px;
+                padding: 8px 20px;
+                border: none;
+                border-radius: 20px;
+                background: gold;
+                color: #0a0a23;
+                font-weight: 600;
+                cursor: pointer;
+              "
+            >
+              Read More
+            </button>
+          </div>
+        </div>
+
+        <div
+          style="
+            background: #1b1b35;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            transition: 0.3s;
+          "
+        >
+          <img
+            src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=600&q=80"
+            style="width: 100%; height: 180px; object-fit: cover"
+          />
+          <div style="padding: 20px">
+            <h3 style="color: gold">Real Estate 101</h3>
+            <p style="color: #ddd; font-size: 0.95rem">
+              Investing in property made easy — learn valuation and rental
+              strategies.
+            </p>
+            <button
+              style="
+                margin-top: 10px;
+                padding: 8px 20px;
+                border: none;
+                border-radius: 20px;
+                background: gold;
+                color: #0a0a23;
+                font-weight: 600;
+                cursor: pointer;
+              "
+            >
+              Read More
+            </button>
+          </div>
+        </div>
+
+        <div
+          style="
+            background: #1b1b35;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            transition: 0.3s;
+          "
+        >
+          <img
+            src="https://images.unsplash.com/photo-1506097425191-7ad538b29cef?auto=format&fit=crop&w=600&q=80"
+            style="width: 100%; height: 180px; object-fit: cover"
+          />
+          <div style="padding: 20px">
+            <h3 style="color: gold">Tax Planning Made Simple</h3>
+            <p style="color: #ddd; font-size: 0.95rem">
+              Maximize your returns with smart, legal tax-saving strategies.
+            </p>
+            <button
+              style="
+                margin-top: 10px;
+                padding: 8px 20px;
+                border: none;
+                border-radius: 20px;
+                background: gold;
+                color: #0a0a23;
+                font-weight: 600;
+                cursor: pointer;
+              "
+            >
+              Read More
+            </button>
+          </div>
+        </div>
+
+        <div
+          style="
+            background: #1b1b35;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            transition: 0.3s;
+          "
+        >
+          <img
+            src="https://images.unsplash.com/photo-1565372918674-97df3e42c4f5?auto=format&fit=crop&w=600&q=80"
+            style="width: 100%; height: 180px; object-fit: cover"
+          />
+          <div style="padding: 20px">
+            <h3 style="color: gold">Top 10 Investment Facts</h3>
+            <p style="color: #ddd; font-size: 0.95rem">
+              Quick facts that can change how you see the market.
+            </p>
+            <button
+              style="
+                margin-top: 10px;
+                padding: 8px 20px;
+                border: none;
+                border-radius: 20px;
+                background: gold;
+                color: #0a0a23;
+                font-weight: 600;
+                cursor: pointer;
+              "
+            >
+              Read More
+            </button>
+          </div>
+        </div>
+
+        <div
+          style="
+            background: #1b1b35;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            transition: 0.3s;
+          "
+        >
+          <img
+            src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80"
+            style="width: 100%; height: 180px; object-fit: cover"
+          />
+          <div style="padding: 20px">
+            <h3 style="color: gold">The Psychology of Money</h3>
+            <p style="color: #ddd; font-size: 0.95rem">
+              Why mindset matters more than math in wealth creation.
+            </p>
+            <button
+              style="
+                margin-top: 10px;
+                padding: 8px 20px;
+                border: none;
+                border-radius: 20px;
+                background: gold;
+                color: #0a0a23;
+                font-weight: 600;
+                cursor: pointer;
+              "
+            >
+              Read More
+            </button>
+          </div>
+        </div>
+
+        <div
+          style="
+            background: #1b1b35;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            transition: 0.3s;
+          "
+        >
+          <img
+            src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80"
+            style="width: 100%; height: 180px; object-fit: cover"
+          />
+          <div style="padding: 20px">
+            <h3 style="color: gold">Retirement Planning</h3>
+            <p style="color: #ddd; font-size: 0.95rem">
+              Plan today for the future you dream of — start early, retire
+              happily.
+            </p>
+            <button
+              style="
+                margin-top: 10px;
+                padding: 8px 20px;
+                border: none;
+                border-radius: 20px;
+                background: gold;
+                color: #0a0a23;
+                font-weight: 600;
+                cursor: pointer;
+              "
+            >
+              Read More
+            </button>
+          </div>
+        </div>
+
+        <div
+          style="
+            background: #1b1b35;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            transition: 0.3s;
+          "
+        >
+          <img
+            src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=600&q=80"
+            style="width: 100%; height: 180px; object-fit: cover"
+          />
+          <div style="padding: 20px">
+            <h3 style="color: gold">Emergency Funds Matter</h3>
+            <p style="color: #ddd; font-size: 0.95rem">
+              Why every household needs a solid safety net.
+            </p>
+            <button
+              style="
+                margin-top: 10px;
+                padding: 8px 20px;
+                border: none;
+                border-radius: 20px;
+                background: gold;
+                color: #0a0a23;
+                font-weight: 600;
+                cursor: pointer;
+              "
+            >
+              Read More
+            </button>
+          </div>
+        </div>
+
+        <div
+          style="
+            background: #1b1b35;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            transition: 0.3s;
+          "
+        >
+          <img
+            src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=600&q=80"
+            style="width: 100%; height: 180px; object-fit: cover"
+          />
+          <div style="padding: 20px">
+            <h3 style="color: gold">Smart Saving Habits</h3>
+            <p style="color: #ddd; font-size: 0.95rem">
+              Tiny habits today build the fortune of tomorrow.
+            </p>
+            <button
+              style="
+                margin-top: 10px;
+                padding: 8px 20px;
+                border: none;
+                border-radius: 20px;
+                background: gold;
+                color: #0a0a23;
+                font-weight: 600;
+                cursor: pointer;
+              "
+            >
+              Read More
+            </button>
+          </div>
+        </div>
+
+        <div
+          style="
+            background: #1b1b35;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            transition: 0.3s;
+          "
+        >
+          <img
+            src="https://images.unsplash.com/photo-1565372918674-97df3e42c4f5?auto=format&fit=crop&w=600&q=80"
+            style="width: 100%; height: 180px; object-fit: cover"
+          />
+          <div style="padding: 20px">
+            <h3 style="color: gold">Finance Apps You Need</h3>
+            <p style="color: #ddd; font-size: 0.95rem">
+              Top tools to track, analyze, and grow your money faster.
+            </p>
+            <button
+              style="
+                margin-top: 10px;
+                padding: 8px 20px;
+                border: none;
+                border-radius: 20px;
+                background: gold;
+                color: #0a0a23;
+                font-weight: 600;
+                cursor: pointer;
+              "
+            >
+              Read More
+            </button>
+          </div>
+        </div>
+
+        <div
+          style="
+            background: #1b1b35;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            transition: 0.3s;
+          "
+        >
+          <img
+            src="https://images.unsplash.com/photo-1506097425191-7ad538b29cef?auto=format&fit=crop&w=600&q=80"
+            style="width: 100%; height: 180px; object-fit: cover"
+          />
+          <div style="padding: 20px">
+            <h3 style="color: gold">Building Generational Wealth</h3>
+            <p style="color: #ddd; font-size: 0.95rem">
+              Secure your family’s future with long-term planning strategies.
+            </p>
+            <button
+              style="
+                margin-top: 10px;
+                padding: 8px 20px;
+                border: none;
+                border-radius: 20px;
+                background: gold;
+                color: #0a0a23;
+                font-weight: 600;
+                cursor: pointer;
+              "
+            >
+              Read More
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- GOALS SECTION ---------- -->
+    <section
+      id="goals"
+      style="
+        padding: 100px 40px;
+        background: linear-gradient(135deg, #0a0a23, #1c1c3c);
+        text-align: center;
+      "
+    >
+      <h1 style="color: gold; font-size: 2.5rem; margin-bottom: 10px">
+        Your Financial Goals
+      </h1>
+      <p style="color: #ddd; font-size: 1.1rem; margin-bottom: 30px">
+        Add, edit, and manage your goals to stay on track toward financial
+        success.
+      </p>
+
+      <div
+        style="
+          display: flex;
+          justify-content: center;
+          gap: 10px;
+          flex-wrap: wrap;
+          margin-bottom: 30px;
+        "
+      >
+        <input
+          type="text"
+          id="goalInput"
+          placeholder="Enter your goal..."
+          style="
+            padding: 12px;
+            width: 300px;
+            border: none;
+            border-radius: 10px;
+            outline: none;
+          "
+        />
+        <button
+          onclick="addGoal()"
+          style="
+            padding: 12px 25px;
+            background: gold;
+            color: #0a0a23;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+          "
+        >
+          Add Goal
+        </button>
+      </div>
+
+      <div
+        id="goalContainer"
+        style="
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 20px;
+        "
+      ></div>
+    </section>
+
+    <!-- ---------- CONTACT SECTION ---------- -->
+    <section
+      id="contact"
+      style="
+        padding: 100px 20px;
+        background: #11112a;
+        color: white;
+        text-align: center;
+      "
+    >
+      <h1 style="color: gold; font-size: 2.5rem; margin-bottom: 20px">
+        Contact Wealth Wibe
+      </h1>
+      <p style="max-width: 700px; margin: auto; color: #ddd">
+        We’d love to hear from you! Reach out for collaborations, tips, or
+        questions.
+      </p>
+
+      <form
+        onsubmit="event.preventDefault();alert('Message sent successfully!')"
+        style="
+          margin-top: 30px;
+          max-width: 600px;
+          margin: auto;
+          display: flex;
+          flex-direction: column;
+          gap: 15px;
+          background: #1b1b35;
+          padding: 25px;
+          border-radius: 15px;
+          box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        "
+      >
+        <input
+          type="text"
+          placeholder="Your Name"
+          required
+          style="padding: 10px; border: none; border-radius: 8px"
+        />
+        <input
+          type="email"
+          placeholder="Your Email"
+          required
+          style="padding: 10px; border: none; border-radius: 8px"
+        />
+        <textarea
+          placeholder="Your Message"
+          rows="5"
+          required
+          style="padding: 10px; border: none; border-radius: 8px"
+        ></textarea>
+        <button
+          type="submit"
+          style="
+            padding: 12px;
+            background: gold;
+            color: #0a0a23;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+          "
+        >
+          Send Message
+        </button>
+      </form>
+
+      <div style="margin-top: 30px">
+        <h3 style="color: #ffd700">Follow Us:</h3>
+        <div style="margin-top: 15px; font-size: 1.8rem">
+          <a
+            href="https://instagram.com"
+            target="_blank"
+            style="margin: 0 10px; color: #ffd700"
+            ><i class="fab fa-instagram"></i
+          ></a>
+          <a
+            href="https://facebook.com"
+            target="_blank"
+            style="margin: 0 10px; color: #ffd700"
+            ><i class="fab fa-facebook"></i
+          ></a>
+          <a
+            href="https://linkedin.com"
+            target="_blank"
+            style="margin: 0 10px; color: #ffd700"
+            ><i class="fab fa-linkedin"></i
+          ></a>
+          <a
+            href="https://twitter.com"
+            target="_blank"
+            style="margin: 0 10px; color: #ffd700"
+            ><i class="fab fa-twitter"></i
+          ></a>
+          <a
+            href="mailto:info@wealthwibe.com"
+            style="margin: 0 10px; color: #ffd700"
+            ><i class="fas fa-envelope"></i
+          ></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- FOOTER ---------- -->
+    <footer
+      style="
+        background: #0a0a23;
+        color: white;
+        text-align: center;
+        padding: 30px 0;
+      "
+    >
+      <p>© 2025 Wealth Wibe | Designed for Smart Finance Enthusiasts 💰</p>
+    </footer>
+
+    <!-- ---------- JS + ICONS ---------- -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <script>
+      // Navbar switching
+      function showPage(pageId) {
+        document
+          .querySelectorAll("section")
+          .forEach((sec) => sec.classList.remove("active"));
+        document.getElementById(pageId).classList.add("active");
+        document
+          .querySelectorAll(".nav-links a")
+          .forEach((link) => link.classList.remove("active"));
+        event.target.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Goal cards with Edit/Delete
+      function addGoal() {
+        const input = document.getElementById("goalInput");
+        const container = document.getElementById("goalContainer");
+        const text = input.value.trim();
+        if (!text) {
+          alert("Please enter a goal!");
+          return;
+        }
+
+        const card = document.createElement("div");
+        card.style.cssText =
+          "background:#1b1b35;color:#fff;padding:20px;border-radius:15px;width:260px;text-align:center;box-shadow:0 0 10px rgba(255,215,0,0.3);";
+        card.innerHTML = `
+      <p contenteditable="false" style="font-size:1.1rem;margin-bottom:15px;">${text}</p>
+      <button class='edit-btn' style="background:gold;color:#0a0a23;padding:8px 15px;border:none;border-radius:10px;margin:5px;cursor:pointer;">Edit</button>
+      <button class='delete-btn' style="background:#E1306C;color:#fff;padding:8px 15px;border:none;border-radius:10px;margin:5px;cursor:pointer;">Delete</button>
+    `;
+        container.appendChild(card);
+        input.value = "";
+
+        const editBtn = card.querySelector(".edit-btn");
+        const deleteBtn = card.querySelector(".delete-btn");
+        const textEl = card.querySelector("p");
+
+        editBtn.addEventListener("click", () => {
+          if (editBtn.textContent === "Edit") {
+            textEl.contentEditable = true;
+            textEl.focus();
+            editBtn.textContent = "Save";
+            editBtn.style.background = "#1DA1F2";
+            editBtn.style.color = "#fff";
+          } else {
+            textEl.contentEditable = false;
+            editBtn.textContent = "Edit";
+            editBtn.style.background = "gold";
+            editBtn.style.color = "#0a0a23";
+          }
+        });
+
+        deleteBtn.addEventListener("click", () => card.remove());
+      }
+    </script>
+
+    <script>
+      // ---------- SLIDER SCRIPT ----------
+      let index = 0;
+      const slides = document.querySelector(".slides");
+      const total = document.querySelectorAll(".slide").length;
+      function showSlide(i) {
+        if (i >= total) {
+          index = 0;
+        } else if (i < 0) {
+          index = total - 1;
+        } else {
+          index = i;
+        }
+        slides.style.transform = `translateX(${-index * 100}%)`;
+      }
+      document.getElementById("next").onclick = () => showSlide(index + 1);
+      document.getElementById("prev").onclick = () => showSlide(index - 1);
+      setInterval(() => showSlide(index + 1), 4000);
+
+      function toggleAbout() {
+        const moreContent = document.getElementById("moreContent");
+        const btn = document.getElementById("learnBtn");
+        if (moreContent.style.display === "none") {
+          moreContent.style.display = "block";
+          btn.textContent = "Show Less";
+          btn.style.background = "#1DA1F2";
+          btn.style.color = "#fff";
+        } else {
+          moreContent.style.display = "none";
+          btn.textContent = "Learn More";
+          btn.style.background = "gold";
+          btn.style.color = "#0a0a23";
+        }
+      }
+    </script>
+  </body>
+</html>
